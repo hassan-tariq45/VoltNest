@@ -1,0 +1,21 @@
+@model ProductFormVM
+@{ ViewData["Title"] = Model.Id == 0 ? "Add product" : "Edit product"; }
+<div style="max-width:560px">
+  <h2>@ViewData["Title"]</h2>
+  <form method="post" enctype="multipart/form-data" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control"></textarea></div>
+    <div class="row">
+      <div class="col"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+      <div class="col"><label asp-for="Stock" class="form-label"></label><input asp-for="Stock" class="form-control" /><span asp-validation-for="Stock" class="text-danger"></span></div>
+    </div>
+    <div class="my-3"><label asp-for="CategoryId" class="form-label"></label><select asp-for="CategoryId" asp-items="(SelectList)ViewBag.Categories" class="form-select"></select></div>
+    <div class="mb-3"><label asp-for="Image" class="form-label"></label>
+      @if (Model.ExistingImage != null) { <div><img src="@Model.ExistingImage" width="80" alt="" /></div> }
+      <input asp-for="Image" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" /><span asp-validation-for="Image" class="text-danger"></span></div>
+    <div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label"></label></div>
+    <button class="btn btn-primary">Save</button> <a class="btn btn-link" asp-action="Index">Cancel</a>
+  </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

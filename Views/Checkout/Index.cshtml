@@ -1,0 +1,30 @@
+@model CheckoutVM
+@{ ViewData["Title"] = "Checkout"; }
+<h2>Checkout</h2>
+<div class="row g-4">
+  <div class="col-md-7">
+    <form asp-action="Place" method="post">
+      <h5>Delivery address</h5>
+      @foreach (var a in Model.Addresses)
+      {
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="addressId" id="a@(a.Id)" value="@a.Id" checked="@(a.Id == Model.AddressId)" />
+          <label class="form-check-label" for="a@(a.Id)">@a.Line1, @a.City @a.PostalCode – @a.Phone</label>
+        </div>
+      }
+      <a asp-controller="Account" asp-action="AddAddress">+ Add another address</a>
+      <h5 class="mt-4">Payment</h5>
+      <p>Cash on Delivery (pay when your order arrives)</p>
+      <button class="btn btn-success">Place order</button>
+    </form>
+  </div>
+  <div class="col-md-5">
+    <div class="card"><div class="card-body">
+      <h5>Order summary</h5>
+      <ul class="list-group list-group-flush">
+        @foreach (var i in Model.Items) { <li class="list-group-item d-flex justify-content-between"><span>@i.Product!.Name × @i.Quantity</span><span>Rs @((i.Product.Price * i.Quantity).ToString("N2"))</span></li> }
+        <li class="list-group-item d-flex justify-content-between fw-bold"><span>Total payable</span><span>Rs @Model.Total.ToString("N2")</span></li>
+      </ul>
+    </div></div>
+  </div>
+</div>

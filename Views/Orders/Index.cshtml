@@ -1,0 +1,11 @@
+@model List<Order>
+@{ ViewData["Title"] = "My orders"; }
+<h2>My orders</h2>
+<table class="table bg-white">
+  <thead><tr><th>Order #</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead>
+  @foreach (var o in Model)
+  {
+    <tr><td>@o.OrderNumber</td><td>@o.PlacedAt.ToString("yyyy-MM-dd HH:mm")</td><td><span class="badge @(o.Status switch { OrderStatus.Delivered => "text-bg-success", OrderStatus.Cancelled => "text-bg-danger", OrderStatus.Shipped => "text-bg-info", _ => "text-bg-warning" })">@o.Status</span></td><td>Rs @o.TotalAmount.ToString("N2")</td>
+    <td><a asp-action="Details" asp-route-id="@o.Id">Details</a></td></tr>
+  }
+</table>

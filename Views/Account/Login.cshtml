@@ -1,0 +1,16 @@
+@model LoginVM
+@{ ViewData["Title"] = "Login"; }
+<div style="max-width:440px" class="mx-auto panel">
+  <h2>@(ViewBag.IsAdmin == true ? "Admin login" : "Login")</h2>
+  @if (ViewBag.IsAdmin == true) { <p class="text-muted">Sign in with your administrator account to open the dashboard.</p> }
+  <form asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" /><span asp-validation-for="Password" class="text-danger"></span></div>
+    <div class="form-check mb-3"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label"></label></div>
+    <button class="btn btn-primary">Login</button>
+    <a class="ms-2" asp-action="Register">Create account</a>
+    <p class="small text-muted mt-3 mb-0">Accounts are locked for 5 minutes after 5 failed attempts.</p>
+  </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
