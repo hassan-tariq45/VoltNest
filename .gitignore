@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.env
+*.user
+VoltNest.Web/wwwroot/uploads/*
+!VoltNest.Web/wwwroot/uploads/.gitkeep
+appsettings.Local.json
