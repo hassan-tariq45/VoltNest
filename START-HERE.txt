@@ -1,0 +1,18 @@
+VOLTNEST - START HERE (7 steps)
+
+1. Close Visual Studio completely.
+2. Right-click this zip -> Extract All. Extract it to the Desktop (or C:\Projects).
+   Make sure you get ONE folder named VoltNest that contains:
+   VoltNest.sln, VoltNest.Web, VoltNest.Tests, docs.
+   (If you see VoltNest inside VoltNest, use the inner one.)
+3. Do NOT copy any old files into it. Do NOT create any new project.
+4. Double-click VoltNest.sln. Visual Studio opens it. Wait until the bottom says Ready.
+5. Menu: Build -> Rebuild Solution. (Internet needed the first time.)
+6. Menu: Tools -> NuGet Package Manager -> Package Manager Console. Type, then press Enter:
+       Add-Migration InitialCreate
+   Wait for "Done." (one time only).
+7. Press the green VoltNest.Web button. The website opens.
+   Admin login: admin@voltnest.local   Password: Admin#12345
+
+Photos: see docs\Product-Photo-Guide.md
+Checklist to Monday: docs\Weekend-Checklist.md
