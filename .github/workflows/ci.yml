@@ -49,7 +49,14 @@ jobs:
           echo "ADMIN_PASSWORD=Ci_Admin#12345" >> .env
       - run: docker compose up -d --build
       - name: Wait for app and check /health
-        run: curl --fail --retry 30 --retry-delay 5 --retry-connrefused http://localhost:8080/health
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:8080/health; then exit 0; fi
+            echo "App not ready yet (try $i), waiting..."
+            sleep 5
+          done
+          docker compose logs
+          exit 1
       - name: Check home page
         run: curl --fail http://localhost:8080/
       - if: failure()
