@@ -1,0 +1,19 @@
+@model DashboardVM
+@{ ViewData["Title"] = "Admin dashboard"; }
+<h2>Admin dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><small>Customers</small><h3>@Model.Customers</h3></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><small>Products</small><h3>@Model.Products</h3></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><small>Orders</small><h3>@Model.Orders</h3></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><small>Total sales</small><h3>Rs @Model.Sales.ToString("N0")</h3></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><small>Pending orders</small><h3>@Model.PendingOrders</h3></div></div></div>
+</div>
+<h5>Recent orders</h5>
+<table class="table bg-white">
+  <thead><tr><th>Order #</th><th>Customer</th><th>Status</th><th>Total</th><th></th></tr></thead>
+  @foreach (var o in Model.Recent)
+  {
+    <tr><td>@o.OrderNumber</td><td>@o.User?.FullName</td><td>@o.Status</td><td>Rs @o.TotalAmount.ToString("N2")</td>
+    <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">Open</a></td></tr>
+  }
+</table>

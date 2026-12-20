@@ -1,0 +1,50 @@
+@model HomeVM
+@{
+  ViewData["Title"] = "Home";
+  string Icon(string n) => n switch
+  {
+    var x when x.Contains("Case") => "bi-phone",
+    var x when x.Contains("Charger") => "bi-lightning-charge",
+    var x when x.Contains("Earbuds") => "bi-headphones",
+    var x when x.Contains("Power") => "bi-battery-charging",
+    var x when x.Contains("Watch") => "bi-smartwatch",
+    var x when x.Contains("Speaker") => "bi-speaker",
+    _ => "bi-box-seam"
+  };
+}
+<section class="hero mb-4">
+  <span class="badge-pill-soft">Cash on Delivery · Order tracking</span>
+  <h1 class="mt-3">Power up your devices</h1>
+  <p class="lead">Phone cases, fast chargers, earbuds, power banks and smart watches – pick what you need and pay when it arrives.</p>
+  <form asp-controller="Products" asp-action="Index" method="get" class="hero-search d-flex gap-2 mt-4">
+    <input name="search" class="form-control form-control-lg" placeholder="Search for chargers, earbuds, cases..." />
+    <button class="btn btn-warning btn-lg px-4">Search</button>
+  </form>
+</section>
+
+<h4 class="section-title">Shop by category</h4>
+<div class="row g-3">
+  @foreach (var c in Model.Categories)
+  {
+    <div class="col-6 col-md-4 col-lg-2">
+      <a class="cat-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">
+        <i class="bi @Icon(c.Name)"></i>
+        <div class="fw-semibold mt-2">@c.Name</div>
+        <small class="text-muted">@c.Products.Count items</small>
+      </a>
+    </div>
+  }
+</div>
+
+<div class="d-flex justify-content-between align-items-end">
+  <h4 class="section-title mb-0">New arrivals</h4>
+  <a asp-controller="Products" asp-action="Index">View all products →</a>
+</div>
+<div class="row g-3 mt-1">@foreach (var p in Model.NewArrivals) { <partial name="_ProductCard" model="p" /> }</div>
+
+<div class="row g-3 mt-4">
+  <div class="col-md-3 col-6"><div class="feature"><i class="bi bi-cash-coin"></i><h6 class="mt-2">Cash on Delivery</h6><small class="text-muted">Pay when your order arrives.</small></div></div>
+  <div class="col-md-3 col-6"><div class="feature"><i class="bi bi-truck"></i><h6 class="mt-2">Track your order</h6><small class="text-muted">See every status update.</small></div></div>
+  <div class="col-md-3 col-6"><div class="feature"><i class="bi bi-star"></i><h6 class="mt-2">Real reviews</h6><small class="text-muted">Only buyers can review.</small></div></div>
+  <div class="col-md-3 col-6"><div class="feature"><i class="bi bi-shield-check"></i><h6 class="mt-2">Secure accounts</h6><small class="text-muted">Hashed passwords and lockout.</small></div></div>
+</div>

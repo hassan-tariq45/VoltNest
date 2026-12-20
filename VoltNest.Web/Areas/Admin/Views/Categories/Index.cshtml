@@ -1,0 +1,12 @@
+@model List<Category>
+@{ ViewData["Title"] = "Categories"; }
+<div class="d-flex justify-content-between"><h2>Categories</h2><a class="btn btn-primary align-self-center" asp-action="Create">Add category</a></div>
+<table class="table bg-white">
+  <thead><tr><th>Name</th><th>Description</th><th>Products</th><th></th></tr></thead>
+  @foreach (var c in Model)
+  {
+    <tr><td>@c.Name</td><td>@c.Description</td><td><a asp-area="" asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">@c.Products.Count</a></td>
+    <td class="d-flex gap-1"><a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
+    <form asp-action="Delete" asp-route-id="@c.Id" method="post" onsubmit="return confirm('Delete category?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  }
+</table>

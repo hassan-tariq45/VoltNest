@@ -1,0 +1,11 @@
+@model List<Address>
+@{ ViewData["Title"] = "My addresses"; }
+<h2>Delivery addresses</h2>
+<a class="btn btn-primary mb-3" asp-action="AddAddress">Add address</a>
+@foreach (var a in Model)
+{
+  <div class="card mb-2"><div class="card-body d-flex justify-content-between">
+    <div>@a.Line1, @a.City @a.PostalCode<br /><small>@a.Phone</small> @if (a.IsDefault) { <span class="badge text-bg-success">Default</span> }</div>
+    <form asp-action="DeleteAddress" method="post"><input type="hidden" name="id" value="@a.Id" /><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+  </div></div>
+}

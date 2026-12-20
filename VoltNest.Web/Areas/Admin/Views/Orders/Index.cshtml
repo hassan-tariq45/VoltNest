@@ -1,0 +1,15 @@
+@model List<Order>
+@{ ViewData["Title"] = "Orders"; }
+<h2>Orders</h2>
+<form method="get" class="mb-3 d-flex gap-2" style="max-width:320px">
+  <select name="status" class="form-select" asp-items="Html.GetEnumSelectList<OrderStatus>()"><option value="">All statuses</option></select>
+  <button class="btn btn-primary">Filter</button>
+</form>
+<table class="table bg-white">
+  <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead>
+  @foreach (var o in Model)
+  {
+    <tr><td>@o.OrderNumber</td><td>@o.User?.FullName</td><td>@o.PlacedAt.ToString("yyyy-MM-dd HH:mm")</td><td>@o.Status</td><td>Rs @o.TotalAmount.ToString("N2")</td>
+    <td><a asp-action="Details" asp-route-id="@o.Id">Details</a></td></tr>
+  }
+</table>

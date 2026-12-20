@@ -1,0 +1,17 @@
+@model Product
+<div class="col-6 col-md-4 col-lg-3">
+  <div class="card product-card h-100">
+    <a asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+      <img class="card-img-top product-img" src="@(Model.ImagePath ?? "/img/placeholder.svg")" alt="@Model.Name" loading="lazy"
+           onerror="this.onerror=null;this.src='/img/placeholder.svg'" />
+    </a>
+    <div class="card-body d-flex flex-column">
+      <small class="text-muted">@Model.Category?.Name</small>
+      <h6 class="card-title mb-1">@Model.Name</h6>
+      <div class="price mb-2">Rs @Model.Price.ToString("N0")</div>
+      @if (Model.Stock > 0) { <span class="badge text-bg-success align-self-start mb-2">In stock (@Model.Stock)</span> }
+      else { <span class="badge text-bg-secondary align-self-start mb-2">Out of stock</span> }
+      <a class="btn btn-outline-primary btn-sm mt-auto" asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">View details</a>
+    </div>
+  </div>
+</div>

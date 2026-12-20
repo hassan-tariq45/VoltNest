@@ -1,0 +1,25 @@
+@model ProductListVM
+@{ ViewData["Title"] = "Shop"; var filtered = !string.IsNullOrWhiteSpace(Model.Search) || Model.CategoryId.HasValue || !string.IsNullOrEmpty(Model.Sort); }
+<form method="get" asp-controller="Products" asp-action="Index" class="filter-bar row g-2 mb-3">
+  <div class="col-md-4"><input name="search" value="@Model.Search" class="form-control" placeholder="Search products by name" /></div>
+  <div class="col-md-3">
+    <select name="categoryId" class="form-select" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option> }
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="sort" class="form-select" onchange="this.form.submit()">
+      <option value="">Sort: Name (A-Z)</option>
+      <option value="price_asc" selected="@(Model.Sort == "price_asc")">Price: Low to High</option>
+      <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price: High to Low</option>
+    </select>
+  </div>
+  <div class="col-md-2 d-flex gap-2">
+    <button class="btn btn-primary flex-fill">Search</button>
+    @if (filtered) { <a class="btn btn-outline-secondary" asp-action="Index" title="Clear filters">Clear</a> }
+  </div>
+</form>
+<p class="text-muted">@Model.Products.Count @(Model.Products.Count == 1 ? "product" : "products") found</p>
+@if (!Model.Products.Any()) { <div class="alert alert-info">No products match your filters.</div> }
+<div class="row g-3">@foreach (var p in Model.Products) { <partial name="_ProductCard" model="p" /> }</div>
